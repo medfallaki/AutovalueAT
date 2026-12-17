@@ -5,7 +5,8 @@ import streamlit as st
 
 from autovalueat.config import REFERENCE_YEAR
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
+PORT = os.getenv("PORT", "8000")
+API_URL = os.getenv("API_URL", f"http://127.0.0.1:{PORT}").rstrip("/")
 
 FUELS = {
     "Petrol": "benzin",
