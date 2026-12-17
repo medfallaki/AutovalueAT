@@ -1,0 +1,11 @@
+Model,Version,CV_MAE,CV_RMSE,CV_R2,Best Parameters
+XGBoost,Tuned,4938.51572265625,,,"{'model__learning_rate': 0.1, 'model__max_depth': 7, 'model__n_estimators': 300}"
+Random Forest,Tuned,4954.186004661346,,,"{'model__max_depth': None, 'model__min_samples_leaf': 1, 'model__n_estimators': 100}"
+Random Forest,Baseline,4955.720789878463,14645.923512215519,0.743146339663452,
+XGBoost,Baseline,5543.44140625,15486.3892578125,0.7071446061134339,
+Ridge,Tuned,8303.80078814856,,,{'model__alpha': 10}
+Lasso,Tuned,8340.42838076704,,,{'model__alpha': 10}
+Ridge,Baseline,8397.268925365746,18446.76239639586,0.5968895666261689,
+Lasso,Baseline,8561.211613370839,19180.321702522597,0.5675639508396959,
+Linear Regression,Baseline,8597.639148784196,19236.69164768511,0.5651908176547906,
+Dummy,Baseline,14854.087081983631,29695.480773150524,-0.030412433611148336,

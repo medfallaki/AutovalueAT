@@ -1,0 +1,16 @@
+{
+    "model": "XGBoost",
+    "version": "Tuned",
+    "cv_mae": 4938.51572265625,
+    "test_mae": 4069.212646484375,
+    "test_rmse": 8461.318100627112,
+    "test_r2": 0.9118546843528748,
+    "train_samples": 1789,
+    "test_samples": 448,
+    "best_params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 7,
+        "model__n_estimators": 300
+    },
+    "random_state": 42
+}

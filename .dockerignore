@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!app.py
+!src/autovalueat/__init__.py
+!src/autovalueat/config.py
+!src/autovalueat/api.py
+!src/autovalueat/predict.py
+!models/model.joblib
