@@ -1,12 +1,16 @@
 
-from fastapi import APIRouter, FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from autovalueat.config import REFERENCE_YEAR
 from autovalueat.predict import predict_price
 
 
-router = APIRouter()
+app = FastAPI(
+    title="AutoValueAT API",
+    description="Used Car Price Prediction for Austria",
+    version="1.0.0"
+)
 
 
 class CarInput(BaseModel):
@@ -29,7 +33,12 @@ class CarInput(BaseModel):
     seller_city: str | None = None
 
 
-@router.post("/predict")
+@app.get("/")
+def home():
+    return {"message": "Welcome to AutoValueAT"}
+
+
+@app.post("/predict")
 def predict(car: CarInput):
 
     try:
@@ -51,22 +60,3 @@ def predict(car: CarInput):
             status_code=500,
             detail="Unable to generate a valid prediction."
         )
-
-
-def create_api(*, lifespan=None):
-    api = FastAPI(
-        title="AutoValueAT API",
-        description="Used Car Price Prediction for Austria",
-        version="1.0.0",
-        lifespan=lifespan,
-    )
-    api.include_router(router)
-    return api
-
-
-app = create_api()
-
-
-@app.get("/")
-def home():
-    return {"message": "Welcome to AutoValueAT"}

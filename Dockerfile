@@ -9,5 +9,5 @@ COPY src/autovalueat/ src/autovalueat/
 COPY models/model.joblib models/model.joblib
 COPY app.py .
 RUN python -c "from autovalueat.predict import load_model; load_model()"
-EXPOSE 8000
-CMD ["sh", "-c", "exec uvicorn autovalueat.web:app --host 0.0.0.0 --port \"${PORT:-8000}\""]
+EXPOSE 8000 8501
+CMD ["uvicorn", "autovalueat.api:app", "--host", "0.0.0.0", "--port", "8000"]

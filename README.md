@@ -12,19 +12,6 @@ docker compose up --build -d
 
 Open the [price estimator](http://localhost:8501) or [interactive API docs](http://localhost:8000/docs). The image includes the saved model; no dataset download or training is needed. After replacing the model, rerun the same command to rebuild. Stop both services with `docker compose down`.
 
-## Deploy on Render
-
-Use one Docker web service with the repository's `Dockerfile`. Leave **Docker Command** empty so the image runs `autovalueat.web:app` on Render's `PORT`. Leave `API_URL` unset so the form calls the API inside the same container. Use `/_stcore/health` for the health check.
-
-The public root `/` serves Streamlit. FastAPI serves `POST /predict` and `/docs` on the same port. To test that setup locally, run
-
-```sh
-docker build -t autovalueat:local .
-docker run --rm -e PORT=10000 -p 127.0.0.1:10000:10000 autovalueat:local
-```
-
-Open [the combined app](http://127.0.0.1:10000). Docker Compose still runs the API and form as separate services.
-
 ## Train the model
 
 From the project environment, run `python -m autovalueat.extract` if `data/raw/cars.parquet` is missing. Then run
